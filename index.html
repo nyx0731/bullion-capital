@@ -538,7 +538,7 @@ function drawHist(ops) {
   $("histn").textContent = ops.length ? `${ops.length} operaç${ops.length > 1 ? "ões" : "ão"} · ${days.length} dia${days.length > 1 ? "s" : ""}` : "—";
   if (!ops.length) { $("ops").innerHTML = `<div class="none">Nenhuma operação fechada ainda.</div>`; mais.hidden = true; return; }
   const show = days.slice(0, histDays);
-  const lp = o => o.lado === "Compra" ? "a" : "s", rp = o => o.resultado === "Alvo" ? "a" : o.resultado === "Stop" ? "s" : "o";
+  const lp = o => o.lado === "Compra" ? "a" : "s", rp = o => o.resultado === "Alvo" ? "a" : (o.resultado === "Stop" || o.lucro < 0) ? "s" : "o";
   const hr = o => (dkey(o.entrada) === dkey(o.saida) ? hm(o.entrada) : dt(o.entrada)) + " → " + hm(o.saida);
   const lot = o => o.lote != null ? (+o.lote).toFixed(2) : "—";
   const tot = list => list.reduce((s, o) => s + o.lucro, 0);
